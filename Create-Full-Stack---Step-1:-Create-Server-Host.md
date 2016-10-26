@@ -117,8 +117,14 @@ This helps us reduce dependency to minimum and easily switch between hosts (when
     }
 ```
 ###Create the hosting project
-Create new console application project named `Calculator.Server.App` under `Apps\Calculator\Server` in your solution. 
+Create new console application project named `Calculator.Server.App` under `Apps\Calculator\Server` in your solution and mark it as startup project.
 This project sole role is to host the service we create. 
+
+####Updade `Program.Main()` Method
+Add project reference to `Calculator.Framework` project created earlier and add the next line to the `Main()` method:
+```csharp
+   EntryPoint.StartApp();
+```
 
 ####Setup project Configuration files
 * Add the next section to the `App.config`:
