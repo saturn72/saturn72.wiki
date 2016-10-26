@@ -32,7 +32,7 @@ Open `Calculator.WebApi' and do the follows:
         public class CalculatorController : Saturn72ApiControllerBase
         {
             [Route("add")]
-            public IHttpActionResult Add(HttpRequestMessage request, int x, int y)
+            public IHttpActionResult Add(HttpRequestMessage request, [FromUri] int x, [FromUri] int y)
             {
                 return Ok(x + y);
             }
