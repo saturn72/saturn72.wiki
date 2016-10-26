@@ -6,101 +6,102 @@ Conventions:
 After forking or sub-module Saturn72 follow the next steps:
 ###Create the framework project
 This is the framework project which responsible to bundle all server snipets and define what-happends-when in framework level.
+
 1. Create class library project named `Calculator.Framework`.
 2. Reference `Saturn72.Common` pre-built dll or project reference
 3. Install `Saturn72.Extensions` nuget package
 4. Create `CalculatorApp.cs` under `Apps` directory of `Calculator.Framework` project and paste the following code:
-```csharp
-    #region
+ ```csharp
+     #region
 
-    using System.Collections.Generic;
-    using System.Linq;
-    using Saturn72.Common.App;
-    using Saturn72.Extensions;
+     using System.Collections.Generic;
+     using System.Linq;
+     using Saturn72.Common.App;
+     using Saturn72.Extensions;
 
-    #endregion
+     #endregion
 
-    namespace Calculator.Framework.Apps
-    {
-        public class CalculatorApp : Saturn72AppBase
-        {
-            private const string AppName = "calculator_server";
-            private readonly IEnumerable<IAppVersion> _versions;
-
-            public CalculatorApp() : base(AppName)
-            {
-                _versions = LoadVersions();
-                LatestVersion = _versions.First(v => v.IsLatest);
-            }
-
-            public override string Name
-            {
-                get { return AppName; }
-            }
-
-            public override IEnumerable<IAppVersion> Versions
-            {
-                get { return _versions; }
-            }
-
-            public override IAppVersion LatestVersion { get; }
-
-            private IEnumerable<IAppVersion> LoadVersions()
-            {
-                var versions = new IAppVersion[]
-                {
-                    new MimasVersion1()
-                };
-
-                Guard.MustFollow(() => versions.Count(v => v.IsLatest) == 1,
-                    "Multiple versions marked as latest, Or noversion is marked as latest");
-
-                return versions;
-            }
-        }
-    }
-```
-
+     namespace Calculator.Framework.Apps
+     {
+         public class CalculatorApp : Saturn72AppBase
+         {
+             private const string AppName = "calculator_server";
+             private readonly IEnumerable<IAppVersion> _versions;
+ 
+             public CalculatorApp() : base(AppName)
+             {
+                 _versions = LoadVersions();
+                 LatestVersion = _versions.First(v => v.IsLatest);
+             }
+ 
+             public override string Name
+             {
+                 get { return AppName; }
+             }
+ 
+             public override IEnumerable<IAppVersion> Versions
+             {
+                 get { return _versions; }
+             }
+ 
+             public override IAppVersion LatestVersion { get; }
+ 
+             private IEnumerable<IAppVersion> LoadVersions()
+             {
+                 var versions = new IAppVersion[]
+                 {
+                     new MimasVersion1()
+                 };
+ 
+                 Guard.MustFollow(() => versions.Count(v => v.IsLatest) == 1,
+                     "Multiple versions marked as latest, Or noversion is marked as latest");
+ 
+                 return versions;
+             }
+         }
+     }
+ ``` 
 5. Create `CalculatorVersion1.cs` under the same folder and paste the next code to it:
-```csharp
-    #region
-
-    using Saturn72.Common.App;
-
-    #endregion
-
-    namespace Calculator.Framework.Apps
-    {
-        public class CalculatorVersion1 : IAppVersion
-        {
-            public string Key
-            {
-                get { return "v1"; }
-            }
-
-            public int Index
-            {
-                get { return 1; }
-            }
-
-            public bool IsLatest
-            {
-                get { return true; }
-            }
-
-            public bool Publish
-            {
-                get { return Status == AppVersionStatus.Stable || Status == AppVersionStatus.ReleaseCandidate; }
-            }
-
-            public AppVersionStatus Status
-            {
-                get { return AppVersionStatus.Alpha; }
-            }
-        }
-    }
-```
+ ```csharp
+     #region
+ 
+     using Saturn72.Common.App;
+ 
+     #endregion
+ 
+     namespace Calculator.Framework.Apps
+     {
+         public class CalculatorVersion1 : IAppVersion
+         {
+             public string Key
+             {
+                 get { return "v1"; }
+             }
+ 
+             public int Index
+             {
+                 get { return 1; }
+             }
+ 
+             public bool IsLatest
+             {
+                 get { return true; }
+             }
+ 
+             public bool Publish
+             {
+                 get { return Status == AppVersionStatus.Stable || Status == AppVersionStatus.ReleaseCandidate; }
+             }
+ 
+             public AppVersionStatus Status
+             {
+                 get { return AppVersionStatus.Alpha; }
+             }
+         }
+     }
+ ```
 6. Create `EntryPoint.cs` on the same folder and paste the next code:
+
 ```csharp
     namespace Calculator.Framework.Apps
     {
