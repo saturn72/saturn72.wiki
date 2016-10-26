@@ -11,7 +11,7 @@ The test project contains the unit-tests for this project
 
 * Create new class libraries named `Calculator.WebApi' and test project (under `Tests` directory) named `Calculator.WebApi.Tests`
 
-**Prepare web-api project**
+####Prepare web-api project
 Open `Calculator.WebApi' and do the follows:
 - Add reference to `Saturn72.Common.WebApi` 
 - Add reference to `System.Web.Http` (on the same version `Saturn72.Common.WebApi` uses)
@@ -31,8 +31,8 @@ Open `Calculator.WebApi' and do the follows:
         [RoutePrefix("api/calc")]
         public class CalculatorController : Saturn72ApiControllerBase
         {
-            [Route("add")]
-            public IHttpActionResult Add(HttpRequestMessage request, [FromUri] int x, [FromUri] int y)
+            [Route("add/{x}/{y}")]
+            public IHttpActionResult Add(HttpRequestMessage request, int x, int y)
             {
                 return Ok(x + y);
             }
@@ -40,7 +40,7 @@ Open `Calculator.WebApi' and do the follows:
     }
  ```
 
-**Prepare web-api test project**
+####Prepare web-api test project
 
 Open `Calculator.WebApi.Tests` and do the follows:
 - Add reference to `Saturn72.Common.WebApi` 
@@ -74,5 +74,12 @@ Open `Calculator.WebApi.Tests` and do the follows:
         }
     }
 ```
+####Link the WebApi to the server
+In current project configuration the `Calculator.WebApi` project does not referenced by `Calculator.Server.App` which is the host of our server. 
+To resolve this you can reference `Calculator.WebApi` from `Calculator.Server.App` and use the dynamic assembly loading capabilities of the framework to pass the lazy loading character of the .Net framework by adding the next text into your `ConfigRoot.xml` in the `<assemblies>` element:
+```xml
+    <assembly Path="Calculator.WebApi.dll"/>
+```
+see [[Saturn72 Configuration | Saturn72 Configuration ]] to learn how to load assemblies dynamically into `AppDomain`
 
-Now simply run your application and see the server start. 
+After referencing you WebApi project, launch your application host and browse to [http://localhost:3131/api/calc/add/2/3](http://localhost:3131/api/calc/add/2/3) to get response from the web api. 
