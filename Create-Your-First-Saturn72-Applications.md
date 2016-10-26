@@ -60,10 +60,6 @@ This configuration tells saturn72 startup engine to look for all configurations 
   <configMaps Path="Config\ConfigMaps.xml"/>
 </config>
 ```
-~~In the `Config` folder create another xml file in the config folder named `ConfigMaps.xml`, set the file's property `Copy to Output Directory` to  `Copy Always` and paste this text:~~
-```xml
-```
-
 ###Add IoC Module
 By default Saturn72 uses Ioc Container module.
 The default container is `Autofac` (see: [[Autofac|Autofac]]). 
