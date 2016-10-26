@@ -53,6 +53,9 @@ This project sole role is to trigger the application we will create. The reason 
 
   <modules>
     <!--This section contains Modules to be loaded to the appdomain-->
+    <module Type="Saturn72.Module.Ioc.Autofac.AutofacModule, Saturn72.Module.Ioc.Autofac" Active="true" StartupOrder="10" StopOrder="100"/>
+    <module Type="Saturn72.Module.Owin.OwinModule, Saturn72.Module.Owin" Active="true" StartupOrder="20" StopOrder="20"/>
+    <module Type="Saturn72.Module.Ioc.Autofac.Owin.AutofacOwinModule, Saturn72.Module.Ioc.Autofac.Owin" Active="true" StartupOrder="30" StopOrder="100"/>
   </modules>
 
   <!--this element contains the configuration mapping file relative path-->
@@ -81,12 +84,23 @@ This project sole role is to trigger the application we will create. The reason 
     </oAuthProviders>
   </configMap>
 ```
-This will tell Owin to start the hosted http-server on port 3000. Modify port number if required
+This will tell Owin to : 
+- start the hosted http-server on port 3000. Modify port number if required
+- Use Cors (switch `<useCors>` to `false` to disable)
+- Use OAuth (switch `<useOAuth>` to `false` to disable)
 
 ####Add static and dynamic references
-__Static references
+__Static References__
 Add references to the following dlls (you may use pre-build dlls or project reference):
 * `Saturn72.Core`
+
+__Modules__
+For the modules projects you need to do the followings:
+* Build the module project
+* Copy build output to `<your_project_root>\Modules`
+* Include all `Modules\*.dll` (and other runtime resources) in the project
+* Set all `Modules\*.dll` (and other runtime resources) _Build Action_ to __Content__ and set _Copy to Output Directory_ to __Copy Always__
+ and set all 
 
 nuget packages
 dynamic dll
