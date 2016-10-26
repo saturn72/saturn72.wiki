@@ -9,7 +9,10 @@ This is the framework project which responsible to bundle all server snipets and
 This helps us reduce dependency to minimum and easily switch between hosts (when moving to IIS or MVC server as hosts, for instance).
 
 1. Create class library project named `Calculator.Framework`.
-2. Reference `Saturn72.Common` pre-built dll or project reference
+2. Reference:
+ * `Saturn72.Common` pre-built dll or project reference
+ * install nuget package `Microsoft.AspNet.WebApi.Tracing`
+ 
 3. Install `Saturn72.Extensions` nuget package
 4. Create `CalculatorApp.cs` under `Apps` directory of `Calculator.Framework` project and paste the following code:
  ```csharp
@@ -116,6 +119,10 @@ This helps us reduce dependency to minimum and easily switch between hosts (when
         }
     }
 ```
+7. After creating EntryPoint Heirarchy, we need to create the basic injetion logic to address framework internal requirements. Create `Infrastructure` directory and add `DependencyRegisrar` class to it with the following code:
+```csharp
+
+```
 ###Create the hosting project
 Create new console application project named `Calculator.Server.App` under `Apps\Calculator\Server` in your solution and mark it as startup project.
 This project sole role is to host the service we create. 
@@ -215,3 +222,18 @@ For the modules projects you need to do the followings:
 * Copy build output to `<your_project_root>\Modules`
 * Include all `Modules\*.dll` (and other runtime resources) in the project
 * Set all `Modules\*.dll` (and other runtime resources) _Build Action_ to __Content__ and set _Copy to Output Directory_ to __Copy Always__
+* Add the next elements to `app.config`'s `runtime/assemblyBinding` element in order to adjust dll versions:
+```xml
+      <dependentAssembly>
+        <assemblyIdentity name="System.Web.Http" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-5.2.3.0" newVersion="5.2.3.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Autofac.Integration.WebApi" publicKeyToken="17863af14b0044da" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.0.0" newVersion="4.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Autofac" publicKeyToken="17863af14b0044da" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.1.0" newVersion="4.1.1.0" />
+      </dependentAssembly>
+```
