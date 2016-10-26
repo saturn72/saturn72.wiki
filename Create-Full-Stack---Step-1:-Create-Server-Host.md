@@ -206,6 +206,7 @@ This will tell Owin to :
 __Static References__
 Add references to the following dlls (you may use pre-build dlls or project reference):
 * `Saturn72.Core`
+* `Saturn72.Module.Owin` (Add this reference until [issue #1](/saturn72/saturn72/issues/1) is fixed)
 
 __Modules__
 For the modules projects you need to do the followings:
