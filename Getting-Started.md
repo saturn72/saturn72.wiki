@@ -5,11 +5,45 @@ Saturn72 requires the following components and tools to be ready on your machine
 * Visual Studio 2015 (Community version or above)
 * Fork Saturn72 repository (current repository) or add it to your solution as git sub-module
 
-##Hello world application
-* After forking the Saturn72 repository follow the next steps:
+##Building your first Hello world application
+After forking the Saturn72 repository create new console application project named `HelloWorld.csproj` under `Apps\HelloWorld` folder in your solution and add reference to `Saturn72.Core.csproj` (or pre-build dll) to the `HelloWorld` project.
 
-1. Create new console application project named `HelloWorld.csproj` under `Apps\HelloWorld` folder in your solution
-2. Add reference to `Saturn72.Core.csproj` (or pre-build dll) to the `HelloWorld` project.
+###Setup configuration
+For more details about configuration see: [[Saturn72 Configuration|Saturn72 Configuration]]
+The next step is to setup configuration. 
+_Note: Saturn72 is designed and built to support medium to large applications. These application are rely on configuration therefore your application will through exception on startup if configuration files are missing_
+1. In order to able to configure the load behavior of you application you need to add `Saturn72Config` to the `app.config` of your application.
+Pasting the following code to your `app.config` will add the ability to consume the configurations related to Saturn72:
+__important: .Net framework require that the `<configSections>` will be the first element in the `app.config`.__
+
+```xml
+   <configSections>
+       <section name="saturn72Config" type="Saturn72.Core.Configuration.Saturn72Config, Saturn72.Core" requirePermission="false" />
+   </configSections>
+```
+
+2. Now lets add the config section it self and add config entries.
+Paste the following code:
+```xml
+  <saturn72Config>
+    <setup>
+      <!--<engineDriver type="" />-->
+      <!--<containerManager type="" />-->
+      <!--<configLoader type="" />-->
+      <configLoaderData>
+        <Data key="FilePath" value="Config\ConfigRoot.xml" />
+      </configLoaderData>
+    </setup>
+  </saturn72Config>
+```
+
+This configuration tells saturn72 startup engine to look for all configurations in `Config\ConfigRoot.xml` file (path is relative to execution directory).
+
+3. The next step is to add the configuration files
+- Add `Config` folder to your console application
+- dddddddddddddddd
+
+###Create your application
 3. The next step is to create `Saturn72AppBase` derivative that will contain all your business logic modules.
 In the new created project create new C# object named `HelloWorldApp.cs`.
 This object is the main container of your application and will  and paste the following code:
