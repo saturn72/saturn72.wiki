@@ -5,7 +5,8 @@ Conventions:
 
 After forking or sub-module Saturn72 follow the next steps:
 ###Create the framework project
-This is the framework project which responsible to bundle all server snipets and define what-happends-when in framework level.
+This is the framework project which responsible to bundle all server snipets and define what-happends-when in framework level. Also it serves as entry-point to host when launching the server (by using `EntryPoint.StartApp()`).
+This helps us reduce dependency to minimum and easily switch between hosts (when moving to IIS or MVC server as hosts, for instance).
 
 1. Create class library project named `Calculator.Framework`.
 2. Reference `Saturn72.Common` pre-built dll or project reference
@@ -117,7 +118,7 @@ This is the framework project which responsible to bundle all server snipets and
 ```
 ###Create the hosting project
 Create new console application project named `Calculator.Server.App` under `Apps\Calculator\Server` in your solution. 
-This project sole role is to trigger the application we will create. The reason we decided to go this way is so you will be easily move your application to another hosting container (like IIS) without any dependency or constraint to the system we develop in the next steps.
+This project sole role is to host the service we create. 
 
 ####Setup project Configuration files
 * Add the next section to the `App.config`:
