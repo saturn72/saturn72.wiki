@@ -237,3 +237,5 @@ For the modules projects you need to do the followings:
         <bindingRedirect oldVersion="0.0.0.0-4.1.1.0" newVersion="4.1.1.0" />
       </dependentAssembly>
 ```
+
+Now simply run your application and see the server start. 
