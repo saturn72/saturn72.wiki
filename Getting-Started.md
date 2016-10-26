@@ -105,6 +105,13 @@ This object is the main container of your application and will  and paste the fo
             {
             }
 
+            public override void Start()
+            {
+                Console.WriteLine("Hello from " + AppId + "application");
+                Console.WriteLine("Nice to meet you");
+                base.Start();
+            }
+
             public override string Name => "HelloWorldApp";
             public override IEnumerable<IAppVersion> Versions => new [] {_version};
             public override IAppVersion LatestVersion => _version;
