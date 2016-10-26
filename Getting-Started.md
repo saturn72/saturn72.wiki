@@ -1,2 +1,2 @@
 - [[Create Your First Saturn72 Applications|Create Your First Saturn72 Applications]]
-- [[Create WebApi based full stacked application| Create Full Stack Calculator]
+- [[Create WebApi based full stacked application| Create Full Stack Calculator]]
