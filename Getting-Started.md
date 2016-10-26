@@ -41,7 +41,43 @@ This configuration tells saturn72 startup engine to look for all configurations 
 
 3. The next step is to add the configuration files
 - Add `Config` folder to your console application
-- dddddddddddddddd
+- In the `Config` folder add new __xml__ file named `ConfigRoot.xml`. Set the file's property `Copy to Output Directory` to  `Copy Always` and paste this text:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<config>
+  <assemblies/>
+  <env>
+    <!--This section contains the environment data-->
+    <modules Directory ="Modules" ShadowCopyDirectory="bin" DeleteShadowDirectoryOnStartup="True"/>
+    <plugins Directory ="Plugins" ShadowCopyDirectory="bin" DeleteShadowDirectoryOnStartup="True"/>
+  </env>
+
+  <modules>
+    <!--This section contains Modules to be loaded to the appdomain-->
+  </modules>
+
+  <!--this element contains the configuration mapping file relative path-->
+  <configMaps Path="Config\ConfigMaps.xml"/>
+</config>
+```
+~~In the `Config` folder create another xml file in the config folder named `ConfigMaps.xml`, set the file's property `Copy to Output Directory` to  `Copy Always` and paste this text:~~
+```xml
+```
+
+###Add IoC Module
+By default Saturn72 uses Ioc Container module.
+The default container is `Autofac` (see: [[Autofac|Autofac]]). 
+This module is loaded dynamically at runtime (see: [[Dynamic Loading|Dynamic Loading]]) so there is no code related to it.
+To load the dll dynamically you need to add it to the `<modules>` section of the `ConfigRoot.xml` you created previously.
+Paste the following text in the `<modules>` section of the `ConfigRoot.xml`
+```xml
+<module Type="Saturn72.Module.Ioc.Autofac.AutofacModule, Saturn72.Module.Ioc.Autofac" Active="true" StartupOrder="10" StopOrder="100"/>
+```
+Next we will need to place the dll in the `Modules` folder of our project.
+1. Under the project create new folder named `Modules`
+2. Build `Saturn72.Module.Ioc.Autofac.csproj` and put the dlls from the build in the `Modules` folder.  Set the file's property `Copy to Output Directory` to `Copy Always`.
+See also: [[Working with Modules|Working with Modules]]
 
 ###Create your application
 3. The next step is to create `Saturn72AppBase` derivative that will contain all your business logic modules.
