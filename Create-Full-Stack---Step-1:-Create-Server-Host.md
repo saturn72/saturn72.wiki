@@ -152,7 +152,12 @@ Add project reference to `Calculator.Framework` project created earlier and add 
 ```xml 
 <?xml version="1.0" encoding="utf-8" ?>
 <config>
-  <assemblies/>
+  <assemblies>
+    <assembly Path="Modules\Saturn72.Module.Owin\Saturn72.Module.Owin.dll"/>
+    <assembly Path="Modules\Saturn72.Module.Owin\System.Net.Http.Formatting.dll"/>
+    <assembly Path="Modules\Saturn72.Module.Owin\Microsoft.Owin.Host.HttpListener.dll"/>
+    <assembly Path="Modules\Saturn72.Module.Owin\System.Net.Http.Formatting.dll"/>
+  </assemblies>
   <env>
     <!--This section contains the environment data-->
     <modules Directory ="Modules" ShadowCopyDirectory="bin" DeleteShadowDirectoryOnStartup="True"/>
