@@ -207,6 +207,7 @@ __Static References__
 Add references to the following dlls (you may use pre-build dlls or project reference):
 * `Saturn72.Core`
 * `Saturn72.Module.Owin` (Add this reference until [issue #1](/saturn72/saturn72/issues/1) is fixed)
+* Install `Microsoft.Owin.Host.HttpListener` nuget package
 
 __Modules__
 For the modules projects you need to do the followings:
@@ -214,9 +215,3 @@ For the modules projects you need to do the followings:
 * Copy build output to `<your_project_root>\Modules`
 * Include all `Modules\*.dll` (and other runtime resources) in the project
 * Set all `Modules\*.dll` (and other runtime resources) _Build Action_ to __Content__ and set _Copy to Output Directory_ to __Copy Always__
- and set all 
-
-nuget packages
-dynamic dll
-autofac module
-autofac.web module
