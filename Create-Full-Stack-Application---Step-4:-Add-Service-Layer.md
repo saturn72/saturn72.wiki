@@ -83,92 +83,7 @@ Let's go!
 - In the test project create new folder named `Services` and inside this folder create another named `Calculation`
 - Create class named `CalculationServiceTests` within the `Calculation` directory and paste this code
  ```csharp
-     #region
-
-    using System;
-    using Calculator.Server.Services.Calculation;
-    using NUnit.Framework;
-    using Saturn72.UnitTesting.Framework;
-
-    #endregion
-
-    namespace Calculator.Server.Tests.Services.Calculation
-    {
-        public class CalculationServiceTests
-        {
-            [Test]
-            public void CalculatorController_AddsTwoNumbers()
-            {
-                var srv = new CalculationService();
-                //2 positives
-                srv.AddAsync(2, 3).Result.ShouldEqual(5);
-
-                //positive + negative
-                srv.AddAsync(-1, 2).Result.ShouldEqual(1);
-
-                //2 negatives
-                srv.AddAsync(-2, -3).Result.ShouldEqual(-5);
-            }
-
-            [Test]
-            public void CalculatorController_SubtractTwoNumbers()
-            {
-                var srv = new CalculationService();
-                //2 positives
-                srv.SubtractAsync(2, 3).Result.ShouldEqual(-1);
-                srv.SubtractAsync(3, 2).Result.ShouldEqual(1);
-
-                //positive + negative
-                srv.SubtractAsync(-1, 2).Result.ShouldEqual(-3);
-
-                //2 negatives
-                srv.SubtractAsync(-2, -3).Result.ShouldEqual(1);
-            }
-
-            [Test]
-            public void CalculatorController_MultileAsyncTwoNumbers()
-            {
-                var srv = new CalculationService();
-                srv.MultipleAsync(0, 3).Result.ShouldEqual(0);
-                //2 positives
-                srv.MultipleAsync(2, 3).Result.ShouldEqual(6);
-
-                //positive + negative
-                srv.MultipleAsync(-1, 2).Result.ShouldEqual(-2);
-
-                //2 negatives
-                srv.MultipleAsync(-2, -3).Result.ShouldEqual(6);
-            }
-
-            [Test]
-            public void CalculatorController_DivideTwoNumbers()
-            {
-                var srv = new CalculationService();
-                srv.DivideAsync(0, 3).ShouldEqual(0);
-                srv.DivideAsync(6, 2).ShouldEqual(3);
-                srv.DivideAsync(2, 3).ShouldEqual(2/3);
-
-
-                srv.DivideAsync(-1, 2).ShouldEqual(-1/2);
-                srv.DivideAsync(-10, 2).ShouldEqual(-5);
-
-
-                srv.DivideAsync(-2, -3).ShouldEqual(2/3);
-            }
-
-            [Test]
-            public void Divide_Throws_OnZeroAsY()
-            {
-                typeof(ArgumentException).ShouldBeThrownBy(
-                    () => new CalculationService().DivideAsync(-10, 0));
-            }
-        }
-    }
- ```
-- Using Visual Studio Test Explorer run the unit tests and see they all fail as all `CalculationService` methods throw `NotImplementedException`
-- Go to `CalculationService` and implement the method or paste this code:
- ```csharp
-     
+    
 
     #region
 
@@ -303,9 +218,83 @@ Let's go!
         }
     }
  ```
+- Using Visual Studio Test Explorer run the unit tests and see they all fail as all `CalculationService` methods throw `NotImplementedException`
+- Go to `CalculationService` and implement the methods or paste this code:
+ ```csharp
+       #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Threading.Tasks;
+
+    #endregion
+
+    namespace Calculator.Server.Services.Calculation
+    {
+        public class CalculationService : ICalculationService
+        {
+            const int MaxSize = 10;
+
+            private readonly string[] _allExpressions = new string[MaxSize];
+            private int _insertionIndex = 0;
+            private const string InsertionMessageFormat = "Perform {0} Expression with X: {1} and Y: {2}";
+            public Task<IEnumerable<string>> GetExpressionsAsync()
+            {
+                return Task.FromResult(_allExpressions as IEnumerable<string>);
+            }
+
+            public Task<int> AddAsync(int x, int y)
+            {
+                var message = string.Format(InsertionMessageFormat, "Add", x, y);
+                return AddExpressionAndCalculate(message, () => x + y);
+            
+            }
+
+            public Task<int> SubtractAsync(int x, int y)
+            {
+                var message = string.Format(InsertionMessageFormat, "ASubtractdd", x, y);
+                return AddExpressionAndCalculate(message, () => x - y);
+            }
+
+            public Task<int> MultipleAsync(int x, int y)
+            {
+                var message = string.Format(InsertionMessageFormat, "Multiple", x, y);
+                return AddExpressionAndCalculate(message, () => x * y);
+            }
+
+            public Task<long> DivideAsync(long x, long y)
+            {
+                if(y==0)
+                    throw new ArgumentException("y");
+
+                var message = string.Format(InsertionMessageFormat, "Divide", x, y);
+                return AddExpressionAndCalculate(message, () => x / y);
+            }
+
+            #region Utilities
+
+            private Task<T> AddExpressionAndCalculate<T>(string message, Func<T> exp)
+            {
+                return Task.Run(() =>
+                {
+                    _allExpressions[_insertionIndex] = message;
+                    _insertionIndex = ++_insertionIndex % 10;
+                    return exp();
+                });
+            }
 
 
-###Update CalculatorController to consume `ICalculationService`
+            #endregion
+        }
+    }
+ ```
+- Trigger the unit test using Visual Studio Test explorer and validate everything is "Green". if not - fix the broken logic
+
+###Hook `ICalculationService`and `CalculationService` To WebApi layer
+We now need to hook up the WebApi Controller to the new service we created. 
+This is not done by direct instantiation of `CalcultionService` but using `AppEngine` which responsible on managing internal dependencies and dependencies lifetime. 
+Fortunately the `AppEngine` has ability to inject the dependency into web api controller.
+
 - In `Controller.WebApi` project add reference to `Controller.Server` project
 - Open `CalculatorController` located in `Calculator.WebApi` project under `Controllers` directory.
 The changes to the controller are:
@@ -371,7 +360,7 @@ The changes to the controller are:
         }
     }
 ```
-###Update CalculatorController unit tests
+####Update CalculatorController unit tests
 Now the `Calculator.WebApi.Tests` project will not compile as we replaced the default constructor.
 Replace the exist code of `CacultorControllerTests.cs` with the one below
 To fix this - do the followings:
@@ -484,4 +473,13 @@ To fix this - do the followings:
         }
     }
 ```
-
+###Updating `AppEngine` to use `CalculationService` whenever `ICalculationService` is requested
+Using IoC pattern we are able to resolve types according to interface.
+In the next step we notify `AppEngine` to return instance of `CalculationService` whenever `ICalculationService` is required by applicaiton components.
+This is done by updating `DependencyRegistrar.cs` in `Calculator.Framework` project.
+- Add reference to `Calculator.Server` in `Calculator.Framework` project
+- Open `DependencyRegistrar.cs` located in `Infrastructure` directory of the `Calculator.Framework` project `Infrastructure` folder and add this line to it:
+```csharp
+  reg.RegisterType<CalculationService, ICalculationService>(LifeCycle.PerRequest);
+```
+This tells the resolution engine to resolve new instance of `CalculationService` for every Web API request that requires the `ICalculationService`.
