@@ -10,6 +10,15 @@ Requirements:
  - `Add` which sums 2 integers
  - `GetExpressions` which returns the last 10 expressions saved during runtime.
 
+##The steps required to add the service layer
+1. Create service interface
+2. create service blank implementation
+3. Create service unit test classes
+4. one by one create unit test covers the business logic of every service method
+5. Add the reference to the WebApiController without modifying the code
+6. Fix all unit test, doing so while modifying the controller code
+7. Update framework Aspects - IoC container
+8. Update client AngularJS application
 ###Define the calculation service interface
 - Open your solution in visual studio and browse to `<solution_root>\Apps\Calculator\Server`
 - Create new class library project named `Calculator.Server`
