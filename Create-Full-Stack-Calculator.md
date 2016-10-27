@@ -17,3 +17,4 @@ We will go through the application dev process step by step and in each step we 
 - [[Create Full Stack Application - Step 1: Create Server Host| Create Full Stack Application Step 1: Create Server Host]]
 - [[Create Full Stack Application - Step 2: Add WebApi Layer|Create Full Stack Application Step 2: Add WebApi Layer]]
 - [[Create Full Stack Application - Step 3: Add AngularJS SPA|Create Full Stack Application - Step 3: Add AngularJS SPA]]
+- [[Create Full Stack Application - Step 4: Add Service Layer|Create Full Stack Application - Step 4: Add Service Layer]]
