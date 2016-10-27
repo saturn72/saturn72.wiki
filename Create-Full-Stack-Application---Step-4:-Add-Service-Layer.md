@@ -42,7 +42,7 @@ to do so we will work simultaneously on both `Calculator.Server` project (which 
 Let's go!
 - Create deriative for `ICalculationService` named `CalculationService` and implement all methods by throwing `NotImplementedException`
  ```csharp
-     using System.Collections.Generic;
+    using System.Collections.Generic;
     using System.Threading.Tasks;
 
     namespace Calculator.Server.Services.Calculation
@@ -82,11 +82,9 @@ Let's go!
  - install `Saturn72.UnitTesting.Framework` `nuget` package to tests project
 - In the test project create new folder named `Services` and inside this folder create another named `Calculation`
 - Create class named `CalculationServiceTests` within the `Calculation` directory and paste this code
- ```csharp
-    
-
+ ```csharp    
     #region
-
+   
     using System;
     using System.Linq;
     using Calculator.Server.Services.Calculation;
@@ -99,7 +97,6 @@ Let's go!
     {
         public class CalculationServiceTests
         {
-
             [Test]
             public void CalculatorController_GetAllMessages()
             {
@@ -118,9 +115,11 @@ Let's go!
                         : null;
                     exps.ElementAt(i).ShouldEqual(expectedMessage);
                 }
+                CalculationService.CreateOrResetMessageCollection();
+                srv = new CalculationService();
 
                 //exactly 10 messages 
-                srv = new CalculationService();
+
                 for (var i = 0; i < 10; i++)
                 {
                     srv.AddAsync(i, i + 1).Wait();
@@ -133,7 +132,9 @@ Let's go!
                 }
 
                 //more than 10 messages 
-                srv = new CalculationService(); for (var i = 0; i < 12; i++)
+                CalculationService.CreateOrResetMessageCollection();
+                srv = new CalculationService();
+                for (var i = 0; i < 12; i++)
                 {
                     srv.AddAsync(i, i + 1).Wait();
                 }
@@ -221,7 +222,7 @@ Let's go!
 - Using Visual Studio Test Explorer run the unit tests and see they all fail as all `CalculationService` methods throw `NotImplementedException`
 - Go to `CalculationService` and implement the methods or paste this code:
  ```csharp
-       #region
+    #region
 
     using System;
     using System.Collections.Generic;
@@ -233,21 +234,26 @@ Let's go!
     {
         public class CalculationService : ICalculationService
         {
-            const int MaxSize = 10;
-
-            private readonly string[] _allExpressions = new string[MaxSize];
-            private int _insertionIndex = 0;
+            private const int MaxSize = 10;
             private const string InsertionMessageFormat = "Perform {0} Expression with X: {1} and Y: {2}";
+
+            private static string[] AllExpressions;
+
+            private static int InsertionIndex;
+
+            static  CalculationService()
+            {
+                CreateOrResetMessageCollection();
+            }
             public Task<IEnumerable<string>> GetExpressionsAsync()
             {
-                return Task.FromResult(_allExpressions as IEnumerable<string>);
+                return Task.FromResult(AllExpressions as IEnumerable<string>);
             }
 
             public Task<int> AddAsync(int x, int y)
             {
                 var message = string.Format(InsertionMessageFormat, "Add", x, y);
                 return AddExpressionAndCalculate(message, () => x + y);
-            
             }
 
             public Task<int> SubtractAsync(int x, int y)
@@ -259,16 +265,22 @@ Let's go!
             public Task<int> MultipleAsync(int x, int y)
             {
                 var message = string.Format(InsertionMessageFormat, "Multiple", x, y);
-                return AddExpressionAndCalculate(message, () => x * y);
+                return AddExpressionAndCalculate(message, () => x*y);
             }
 
             public Task<long> DivideAsync(long x, long y)
             {
-                if(y==0)
+                if (y == 0)
                     throw new ArgumentException("y");
 
                 var message = string.Format(InsertionMessageFormat, "Divide", x, y);
-                return AddExpressionAndCalculate(message, () => x / y);
+                return AddExpressionAndCalculate(message, () => x/y);
+            }
+
+            public static void CreateOrResetMessageCollection()
+            {
+                InsertionIndex = 0;
+                AllExpressions = new string[MaxSize];
             }
 
             #region Utilities
@@ -277,17 +289,17 @@ Let's go!
             {
                 return Task.Run(() =>
                 {
-                    _allExpressions[_insertionIndex] = message;
-                    _insertionIndex = ++_insertionIndex % 10;
+                    AllExpressions[InsertionIndex] = message;
+                    InsertionIndex = ++InsertionIndex%10;
                     return exp();
                 });
             }
-
 
             #endregion
         }
     }
  ```
+__Note: the messages management does not represent production level code
 - Trigger the unit test using Visual Studio Test explorer and validate everything is "Green". if not - fix the broken logic
 
 ###Hook `ICalculationService`and `CalculationService` To WebApi layer
@@ -299,7 +311,8 @@ Fortunately the `AppEngine` has ability to inject the dependency into web api co
 - Open `CalculatorController` located in `Calculator.WebApi` project under `Controllers` directory.
 The changes to the controller are:
  - Make it async
- - consume the `ICAlculationService` interface which will be injected using constructor
+ - Consume the `ICalculationService` interface which will be injected using constructor
+ - Add Get all expressions api method
 ```csharp
     #region
 
@@ -321,6 +334,14 @@ The changes to the controller are:
             public CalculatorController(ICalculationService calculationService)
             {
                 _calculationService = calculationService;
+            }
+
+            [Route("")]
+            [HttpGet]
+            public async Task<IHttpActionResult> Get(HttpRequestMessage request)
+            {
+                var result = await _calculationService.GetExpressionsAsync();
+                return Ok(result);
             }
 
             [Route("add/{x}/{y}")]
@@ -368,46 +389,60 @@ To fix this - do the followings:
 2. install `moq` nuget package to `Caculator.WebApi.Tests` this step adds the ability to use mocks in the unit tests
 3. To enable async testing while using `ICalculationService` mock, replace the exist code of the `CalculatorControllerTests` with this one:
 ```csharp
+    #region
+
     using System;
+    using System.Collections.Generic;
     using System.Threading.Tasks;
-    using System.Web.Http;
     using System.Web.Http.Results;
     using Calculator.Server.Services.Calculation;
-    using NUnit.Framework;
-    using  Calculator.WebApi.Controllers;
+    using Calculator.WebApi.Controllers;
     using Moq;
+    using NUnit.Framework;
     using Saturn72.UnitTesting.Framework;
+
+    #endregion
 
     namespace Calculator.WebApi.Tests.Controllers
     {
         public class CalculatorControllerTests
         {
             private readonly ICalculationService _calcSrv = CreateCAlculationServiceMock();
+            private static readonly IEnumerable<string> expectedExpressions = new []{"1", "2", "3", "4", "5"};
 
             private static ICalculationService CreateCAlculationServiceMock()
             {
                 var res = new Mock<ICalculationService>();
-                res.Setup(s=>s.AddAsync(It.IsAny<int>(), It.IsAny<int>()))
-                .Returns<int, int>((x,y)=> Task.FromResult(x+y));
+                res.Setup(s => s.GetExpressionsAsync())
+                    .Returns(() => Task.FromResult(expectedExpressions));
+
+                res.Setup(s => s.AddAsync(It.IsAny<int>(), It.IsAny<int>()))
+                    .Returns<int, int>((x, y) => Task.FromResult(x + y));
 
                 res.Setup(s => s.SubtractAsync(It.IsAny<int>(), It.IsAny<int>()))
-                .Returns<int, int>((x, y) => Task.FromResult(x-+ y));
+                    .Returns<int, int>((x, y) => Task.FromResult(x - y));
 
                 res.Setup(s => s.MultipleAsync(It.IsAny<int>(), It.IsAny<int>()))
-                .Returns<int, int>((x, y) => Task.FromResult(x * y));
+                    .Returns<int, int>((x, y) => Task.FromResult(x*y));
 
                 res.Setup(s => s.DivideAsync(It.IsAny<long>(), It.IsAny<long>()))
-                .Returns<long, long>((x, y) => Task.Run(()=>
-                {
-                    if (y == 0)
-                        throw new ArgumentException();
-                    return x/y;
-                }));
+                    .Returns<long, long>((x, y) => Task.Run(() =>
+                    {
+                        if (y == 0)
+                            throw new ArgumentException();
+                        return x/y;
+                    }));
 
                 return res.Object;
             }
 
-        
+            [Test]
+            public void CalculatorController_GetsExpressions()
+            {
+                var ctrl = new CalculatorController(_calcSrv);
+                (ctrl.Get(null).Result as OkNegotiatedContentResult<IEnumerable<string>>).Content.ShouldEqual(expectedExpressions);
+            }
+
             [Test]
             public void CalculatorController_AddsTwoNumbers()
             {
@@ -460,15 +495,14 @@ To fix this - do the followings:
                 (ctrl.Divide(null, 6, 2).Result as OkNegotiatedContentResult<long>).Content.ShouldEqual(3);
                 (ctrl.Divide(null, 2, 3).Result as OkNegotiatedContentResult<long>).Content.ShouldEqual(2/3);
 
-            
+
                 (ctrl.Divide(null, -1, 2).Result as OkNegotiatedContentResult<long>).Content.ShouldEqual(-1/2);
                 (ctrl.Divide(null, -10, 2).Result as OkNegotiatedContentResult<long>).Content.ShouldEqual(-5);
 
-            
+
                 (ctrl.Divide(null, -2, -3).Result as OkNegotiatedContentResult<long>).Content.ShouldEqual(2/3);
 
                 (ctrl.Divide(null, -10, 0).Result as BadRequestResult).ShouldNotBeNull();
-
             }
         }
     }
@@ -522,26 +556,85 @@ This is done by updating `DependencyRegistrar.cs` in `Calculator.Framework` proj
 ```
 
 ###Update AngularJS Client Appaliction
-- Open `index.html` located in `<solution_root>\Apps\Calculator\Client` and paste the snipet below the add div 
+- Open `index.html` located in `<solution_root>\Apps\Calculator\Client` and replace the exist html with this snipet
 ```html
+    <!DOCTYPE html>
+    <html>
 
-    <div id="expressions">
-        <h3>All your expressions</h3>
-        {{expressions}}
-    </div>
+    <head>
+    </head>
+
+    <body ng-app="calculatorApp">
+        <!-- Vendor: Javascripts -->
+        <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+        <!-- Vendor: Angular, followed by our custom Javascripts -->
+        <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.18/angular.min.js"></script>
+
+        <!-- Our Website Javascripts -->
+        <script src="js/app.js"></script>
+        <div ng-init="add()" ng-controller="CalculatorController">
+            <div id="add">
+                X Value <br>
+                <input type="number" name="x" ng-value="{{x}}" ng-model="x">
+                <br> Y Value <br>
+                <input type="number" name="y" ng-value="{{y}}" ng-model="y">
+                <br><br>
+
+                <button ng-click="add()">ADD</button>
+                <h3>The result is: {{result}} </h3>
+                <br>
+            </div>
+
+            <div id="exp">
+                <h3>All your expressions</h3>
+
+                <ul>
+                    <li ng-repeat="ex in expressions">{{ex}}</li>
+
+                </ul>
+            
+            </div>
+        </div>
+    </body>
+
+    </html>
 ```
-- Open `js\app.js` and replace the add function with this one:
+- Open `js\app.js` and replace its code with htis one:
 ```javascript
-$scope.add = function () {
-        var uri = baseUrl + "add/" + $scope.x + "/" + $scope.y;
-        $http.get(uri)
-            .then(function (result) {
-                $scope.result = result.data;
-            });
-        
-        $http.get(baseUrl)
-            .then(function (result) {
-                $scope.expressions = result.data;
-            });                
-    }
+    "use strict";
+
+    angular.module("calculatorApp", [])
+        .controller("CalculatorController", ["$scope", "$http", function ($scope, $http) {
+            $scope.x = 123;
+            $scope.y = 12;
+            $scope.expressions = {};
+
+            var baseUrl = "http://localhost:3000/api/calc/";
+
+            $scope.add = function () {
+                var uri = baseUrl + "add/" + $scope.x + "/" + $scope.y;
+                $http.get(uri)
+                    .then(function (result) {
+                        $http.get(baseUrl)
+                            .then(function (result) {
+                                var exps = result.data;
+                                for (var i = 0; i < exps.length; i++) {
+                                    if (exps[i] === null) {
+                                        return;
+                                    }
+                                    
+                                    $scope.expressions[i] = exps[i];
+                                }
+                            });
+                        
+                        $scope.result = result.data;
+                    });
+            }
+        }]);
 ```
+
+To start the server F5 Visual studio and use any rest client to call the api
+To start eh UI layer:
+- from command line `CD` to the client application directory 
+- command `http-server`
+- Browse to [http://localhost:8080](http://localhost:8080)
