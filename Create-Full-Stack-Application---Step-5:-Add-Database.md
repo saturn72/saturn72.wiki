@@ -384,5 +384,4 @@ On `Calculator.Framework` perform the followings:
 
     reg.RegisterType<ExpressionRepository, IRepository<ExpressionDomainModel, long>>(LifeCycle.PerRequest);
  ```
-
-
+Now the calculator application interacts with our database. launch the WebApi server and AngulartJS to experiment what we created.
