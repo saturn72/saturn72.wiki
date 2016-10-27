@@ -3,7 +3,7 @@
 - s.o.l.i.d principles
 - [[Microservices|Microservices]]
 - [[Dynamic Loading vs Static Loading|Dynamic Loading vs Static Loading]]
-
+- [[Working with SQL Database Project|Working with SQL Database Project]]
 
 Recomended tools and frameworks
 UI
