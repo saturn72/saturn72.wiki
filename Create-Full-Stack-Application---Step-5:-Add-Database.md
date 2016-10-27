@@ -341,6 +341,7 @@ Open `Calculator.DB.Model` project and
  - `Saturn72.Common.Data`
  - `Calculator.DB.Model`
  - `Calculator.Common`
+
 2. paste this code:
  ```csharp
     #region
