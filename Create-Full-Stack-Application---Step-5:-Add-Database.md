@@ -326,6 +326,7 @@ We just finished to model our database to the solution
 **update `App.Config`**
 - Copy all `<configSections>` from `Calculator.DB.Model`'s `App.Config` to `Calculator.server.App`'s `app.config` (both sections and sections data)
 - Also copy the connection string from `Calculator.DB.Model`'s `App.config` and paste it in `Calculator.Server.App`'s app.config
+
 **Update runtime assemblies loading**
 The last thing is telling the host to load Entity Framework's sql server connctor. This is done by adding the next element to the `ConfigRoot.xml` file under the `<assemblies>` section
 ```xml
