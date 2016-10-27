@@ -4,6 +4,7 @@
 - [[Microservices|Microservices]]
 - [[Dynamic Loading vs Static Loading|Dynamic Loading vs Static Loading]]
 - [[Working with SQL Database Project|Working with SQL Database Project]]
+- [[ORM|ORM]]
 
 Recomended tools and frameworks
 UI
