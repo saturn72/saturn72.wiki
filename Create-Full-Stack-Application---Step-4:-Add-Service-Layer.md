@@ -477,9 +477,71 @@ To fix this - do the followings:
 Using IoC pattern we are able to resolve types according to interface.
 In the next step we notify `AppEngine` to return instance of `CalculationService` whenever `ICalculationService` is required by applicaiton components.
 This is done by updating `DependencyRegistrar.cs` in `Calculator.Framework` project.
-- Add reference to `Calculator.Server` in `Calculator.Framework` project
-- Open `DependencyRegistrar.cs` located in `Infrastructure` directory of the `Calculator.Framework` project `Infrastructure` folder and add this line to it:
+- Add the followign references in `Calculator.Framework` project
+ - Reference to `Calculator.Server` project
+ - Reference to 'Saturn72.Common.WebApi` project
+- Open `DependencyRegistrar.cs` located in `Infrastructure` directory of the `Calculator.Framework` project `Infrastructure` folder and pate this code:
 ```csharp
-  reg.RegisterType<CalculationService, ICalculationService>(LifeCycle.PerRequest);
+      #region
+
+    using System;
+    using System.Linq;
+    using System.Web.Http.Tracing;
+    using Calculator.Server.Services.Calculation;
+    using Saturn72.Common.WebApi;
+    using Saturn72.Core.Configuration;
+    using Saturn72.Core.Infrastructure.AppDomainManagement;
+    using Saturn72.Core.Infrastructure.DependencyManagement;
+
+    #endregion
+
+    namespace Calculator.Framework.Infrastructure
+    {
+        public class DependencyRegistrar : IDependencyRegistrar
+        {
+            public int RegistrationOrder => 100;
+
+            public Action<IIocRegistrator> RegistrationLogic(ITypeFinder typeFinder, Saturn72Config config)
+            {
+                return reg =>
+                {
+                    reg.RegisterType<SystemDiagnosticsTraceWriter, ITraceWriter>(LifeCycle.SingleInstance);
+                    reg.RegisterType<CalculationService, ICalculationService>(LifeCycle.PerRequest);
+
+                    RegisterApiControllers(reg, typeFinder);
+                };
+            }
+
+            private void RegisterApiControllers(IIocRegistrator registrator, ITypeFinder typeFinder)
+            {
+                var allApiControllers = typeFinder.FindClassesOfType<Saturn72ApiControllerBase>();
+                registrator.RegisterTypes(LifeCycle.PerRequest, allApiControllers.ToArray());
+            }
+        }
+    }
 ```
-This tells the resolution engine to resolve new instance of `CalculationService` for every Web API request that requires the `ICalculationService`.
+
+###Update AngularJS Client Appaliction
+- Open `index.html` located in `<solution_root>\Apps\Calculator\Client` and paste the snipet below the add div 
+```html
+
+    <div id="expressions">
+        <h3>All your expressions</h3>
+        {{expressions}}
+    </div>
+```
+- Open `js\app.js` and replace the add function with this one:
+```javascript
+$scope.add = function () {
+        var uri = baseUrl + "add/" + $scope.x + "/" + $scope.y;
+        $http.get(uri)
+            .then(function (result) {
+                $scope.result = result.data;
+            });
+        
+        $http.get(baseUrl)
+            .then(function (result) {
+                $scope.expressions = result.data;
+            });                
+    }
+```
