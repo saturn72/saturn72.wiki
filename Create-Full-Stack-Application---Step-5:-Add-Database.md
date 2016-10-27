@@ -32,6 +32,24 @@ This will hold the data for our expressions.
  - On the select Target Add new connection to the `Calculator.DB` database your created earlier
  - Save the comparison to the `Comparison` directory you created in the `Calculator.DB` project
  - Click `Compare` and after visual studio finishes the comparison, choose update to update your database
- - For ore info on this topic see [[Working with SQL Database Project|Working with SQL Database Project]]
+ - For more info on this topic see [[Working with SQL Database Project|Working with SQL Database Project]]
+
+We just created our databse
+
+####Create the database model
+The database model holds .Net object representation of the database tables. We achieve this by using ORM framework (we use Entity framework).
+- Browse to `<solution_root>\Apps\Calculator\Server` and create new class library named `Calculator.DB.Model`
+- Add new item of type `ADO.NET Entity Data Model` named `Calculator.DB`
+- In the wizard 
+ - Select "EF Designer from database" and click "Next"
+ - After selecting your connection copy the connection string appears in the center text box for later usage
+ - Enter "CalculatorDBEntities" in the connection string name at the bottom of the form and click "Next"
+ - Choose The latest version of Entity framework on next window and click "Next"
+ - Check the check box next to Tables and click "Finish"
+We just finished to model our database to the solution
+
+####Update the Server Host's `App.Config` 
+- Copy all `<configSections>` from `Calculator.DB.Model`'s `App.Config` to `Calculator.server.App`'s `app.config` (bote sections and sections data)
+- Also copy the connection string from `Calculator.DB.Model`'s `App.config` and paste it in `Calculator.Server.App`'s app.config
 
 
