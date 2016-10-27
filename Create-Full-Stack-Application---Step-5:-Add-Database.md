@@ -292,11 +292,11 @@ So now our DAL is well knows to the domain object and we need to implement the a
  1. Create new directory with the name `Tables`. This directory will hold our tables sql scripts
  2. Right-click the `Table` directory and choose to create new table, named it `Expression` and paste the script below
  ```sql
-	CREATE TABLE [dbo].[Expression]
-	(
-		[Id]		BIGINT			NOT NULL PRIMARY KEY, 
-		[Message]	NVARCHAR(100)	NOT NULL
-	)
+    CREATE TABLE [dbo].[Expression]
+    (
+	[Id]		BIGINT			IDENTITY(1,1)	Primary Key	NOT NULL,
+	[Message]	NVARCHAR(100)	NOT NULL
+    )
  ```
 This will hold the data for our expressions.
  3. Create new directory named `Comparisons`
