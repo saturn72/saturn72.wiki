@@ -9,10 +9,10 @@ Conventions:
 This project contains the web-api controllers that response to income requests.
 The test project contains the unit-tests for this project
 
-* Create new class libraries named `Calculator.WebApi' and test project (under `Tests` directory) named `Calculator.WebApi.Tests`
+* Create new class libraries named `Calculator.WebApi` and test project (under `Tests` directory) named `Calculator.WebApi.Tests`
 
 ####Prepare web-api project
-Open `Calculator.WebApi' and do the follows:
+Open `Calculator.WebApi` and do the follows:
 - Add reference to `Saturn72.Common.WebApi` 
 - Add reference to `System.Web.Http` (on the same version `Saturn72.Common.WebApi` uses)
 - Add refrence to `System.Net.Http`
