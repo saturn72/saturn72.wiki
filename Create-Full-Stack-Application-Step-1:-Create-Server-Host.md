@@ -220,8 +220,8 @@ Add project reference to `Calculator.Framework` project created earlier and add 
 ```xml
   <configMap>
     <serverUri>http://localhost:3000</serverUri>
-    <useExternalCookies>true</useExternalCookies>
-    <useOAuth>true</useOAuth>
+    <useExternalCookies>false</useExternalCookies>
+    <useOAuth>false</useOAuth>
     <useCors>true</useCors>
     <enableVersioning>true</enableVersioning>
     <oAuthProviders>
