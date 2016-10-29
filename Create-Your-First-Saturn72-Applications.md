@@ -69,6 +69,36 @@ Paste the following text in the `<modules>` section of the `ConfigRoot.xml`
 ```xml
 <module Type="Saturn72.Module.Ioc.Autofac.AutofacModule, Saturn72.Module.Ioc.Autofac" Active="true" StartupOrder="10" StopOrder="100"/>
 ```
+We must create class to hold injection logic. Create new class named `DependencyRegistrar` and paste the next code:
+```csharp
+    #region
+
+    using System;
+    using System.Linq;
+    using System.Web.Http.Tracing;
+    using Saturn72.Common.WebApi;
+    using Saturn72.Core.Configuration;
+    using Saturn72.Core.Infrastructure.AppDomainManagement;
+    using Saturn72.Core.Infrastructure.DependencyManagement;
+
+    #endregion
+
+    namespace HelloWorld
+    {
+        public class DependencyRegistrar : IDependencyRegistrar
+        {
+            public int RegistrationOrder => 100;
+
+            public Action<IIocRegistrator> RegistrationLogic(ITypeFinder typeFinder, Saturn72Config config)
+            {
+                return reg =>
+                {
+                    reg.RegisterType<SystemDiagnosticsTraceWriter, ITraceWriter>(LifeCycle.SingleInstance);
+                }
+            }
+        }
+    }
+```
 Next we will need to place the dll in the `Modules` folder of our project.
 1. Under the project create new folder named `Modules`
 2. Build `Saturn72.Module.Ioc.Autofac.csproj` and put the dlls from the build in the `Modules` folder.  Set the file's property `Copy to Output Directory` to `Copy Always`.
