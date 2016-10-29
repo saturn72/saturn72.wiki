@@ -121,7 +121,33 @@ This helps us reduce dependency to minimum and easily switch between hosts (when
 ```
 7. After creating EntryPoint Heirarchy, we need to create the basic injetion logic to address framework internal requirements. Create `Infrastructure` directory and add `DependencyRegisrar` class to it with the following code:
 ```csharp
+    #region
 
+    using System;
+    using System.Linq;
+    using System.Web.Http.Tracing;
+    using Saturn72.Common.WebApi;
+    using Saturn72.Core.Configuration;
+    using Saturn72.Core.Infrastructure.AppDomainManagement;
+    using Saturn72.Core.Infrastructure.DependencyManagement;
+
+    #endregion
+
+    namespace Calculator.Framework.Infrastructure
+    {
+        public class DependencyRegistrar : IDependencyRegistrar
+        {
+            public int RegistrationOrder => 100;
+
+            public Action<IIocRegistrator> RegistrationLogic(ITypeFinder typeFinder, Saturn72Config config)
+            {
+                return reg =>
+                {
+                    reg.RegisterType<SystemDiagnosticsTraceWriter, ITraceWriter>(LifeCycle.SingleInstance);
+                }
+            }
+        }
+    }
 ```
 ###Create the hosting project
 Create new console application project named `Calculator.Server.App` under `Apps\Calculator\Server` in your solution and mark it as startup project.
