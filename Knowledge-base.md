@@ -4,3 +4,4 @@
 - [[Saturn72 Configuration|Saturn72 Configuration]]
 - [[Working with Modules|Working with Modules]]
 - [[Solution Structure|Solution Structure]]
+- [[Component Communication Model|Component Communication Model]]
