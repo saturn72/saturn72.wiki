@@ -5,3 +5,4 @@
 - [[Working with Modules|Working with Modules]]
 - [[Solution Structure|Solution Structure]]
 - [[How to Communicate with other Objects|How to Communicate with other Objects]]
+- [[How to Dynamically Search Objects|How to Dynamically Search Objects]]
