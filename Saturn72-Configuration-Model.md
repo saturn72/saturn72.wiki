@@ -7,3 +7,4 @@ Relying on application's `App.config` file is possible (and supported by Saturn7
 * crate small configuration sections
 * configuration vs. settings ==> configuration is fixed from app start till dispose
 * Loaded at app startup
+* config sections and config Map
