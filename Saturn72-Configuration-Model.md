@@ -11,6 +11,7 @@ Using this mechanism will give you the following capabilities
 * `ConfigManager` component that holds all application configuration. As cross cutting aspect, it is available across your entire domain.
 * You can placed the config data objects (jsons, xmls, etc) on your favorite path without any constraint. 
 * Easy, well defined practice to create, maintain and consume configurations in your app
+* Create small and intuitive config elements that are easier to maintain over time
 
 ### Meet `Saturn72Config`
 `Saturn72Config` is framework's configuration element and is placed in the `App.Config` file. The node looks like this:
@@ -74,10 +75,20 @@ Where `configMap` specifies the following:
 </configMaps>
 ```
 
-several system properties, there is single element that 
-Settings vs configuration
+### Configuration flow
+The `ConfigManager` is lazy loaded singleton cross cutting aspect. On first time requested (usually on `Saturn72AppBase` derivative'a `.Start()` is triggered), It loads all the `configMaps` specified `ConfigMaps.xml` (or any ither name you gave to this file.
+The loading is performed by iterating the `configMaps` collection and converting the data to runtime object.
+One exceptional is the `App.config` file that is automatically loaded by the `ConfigManager` (currently `appSettings` and `connectionStrings` sections only).
 
-* crate small configuration sections
-* configuration vs. settings ==> configuration is fixed from app start till dispose
-* Loaded at app startup
-* config sections and config Map
+From this point you can access all the configuration data by refering to the `ConfigManager.Current.ConfigMaps` collection.
+
+## Settings vs. Configuration
+`Saturn72` treat settings and configuration differently:
+While configuration considered to be non-flexible, loaded on startup and never changes, settings is dynamic data that represent component preferences on how to managed its flow. 
+Another criteria is how deep is the involvement of other components in the configurable/settable component. The less other components or perspectives are using it the more likely it will use settings over configuration.
+Third criteria is how functional is the component using the config or settings. The more functional the component is (logger, db manager, view engine, task manager etc.) the more likely it uses configuration.
+
+####Examples:
+- Logger is component with high system involvement there for it more likely to be use configuration and not settings
+- HangFire task manager uses configuration to get connection string
+- User preferences are held as settings in the database
