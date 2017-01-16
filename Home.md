@@ -5,6 +5,6 @@ Welcome to the saturn72 wiki!
 - [[Create WebApi based full stacked application| Create Full Stack Calculator]]
 - [[Developer Must Know's|Developer Must Knows]]
 - [[Configuration Model|Configuration Model]]
-- [[Extensibility Configuration Model|Extensibility Model]]
+- [[Extensibility Model|Extensibility Model]]
 - [[Communication Model|Communication Model]]
 - [[How to Dynamically Search Objects|How to Dynamically Search Objects]]
