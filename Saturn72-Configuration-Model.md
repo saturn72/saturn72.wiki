@@ -13,8 +13,10 @@ Using this mechanism will give you the following capabilities
 * Easy, well defined practice to create, maintain and consume configurations in your app
 * Create small and intuitive config elements that are easier to maintain over time
 
-### Meet `Saturn72Config`
-`Saturn72Config` is framework's configuration element and is placed in the `App.Config` file. The node looks like this:
+### Meet `ConfigManager` 
+`ConfigManager` is framework's configuration and is the default implementation of `IConfigManager` interface.
+
+It recieves its base data using `Saturn72Config` element placed in the `App.Config` file. The config node looks like this:
 ```xml
 <saturn72Config>
     <setup>
@@ -61,7 +63,7 @@ These is example of `ConfigRoot.xml` file:
 </config>
 ```
 
-Most of the dat in this file is related to the extensibility model, but note the `<configMaps/>` node. The `Path` attribute of this element refers to a list of all configuration maps of our application. 
+Most of the data in this file is related to the extensibility model, but note the `<configMaps/>` node. The `Path` attribute of this element refers to a list of all configuration maps of our application. 
 Where `configMap` specifies the following:
 * `Name` attribute: specifies `configMap`'s nam
 * `Path` attribute: specifies datasource file required for loading the configuration. When relying on file to hold the configuration data this path point to the configuration file
