@@ -63,9 +63,16 @@ These is example of `ConfigRoot.xml` file:
 Most of the dat in this file is related to the extensibility model, but note the `<configMaps/>` node. The `Path` attribute of this element refers to a list of all configuration maps of our application. 
 Where `configMap` specifies the following:
 * `Name` attribute: specifies `configMap`'s nam
-* `Path` attribute: specifies datasource file required for loading the configuration. When relying on file to hold the configuration data e map's name, location of the config 
+* `Path` attribute: specifies datasource file required for loading the configuration. When relying on file to hold the configuration data this path point to the configuration file
+* `ParserType` attribute: specifies which parser is used to create runtime object from the data pointed by `Path` attribute.
 
-
+#### Example:
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configMaps>
+  <configMap Name="OwinConfigMap" Path="\Config\ConfigMaps\OwinConfigMap.xml" ParserType="Saturn72.Module.Owin.OwinConfigMap, Saturn72.Module.Owin"/>
+</configMaps>
+```
 
 several system properties, there is single element that 
 Settings vs configuration
