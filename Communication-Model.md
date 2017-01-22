@@ -59,11 +59,11 @@ public int DoSomethingWithRegisteredInterface()
    var service = AppEngine.Current.Resolve<IMyService2>(); //All arguments are resolved automatically by IocResolver 
    return service.Do();
 }
-
+```
 ##Unknown types
 ###Scan `AppDomain` for certain types (`ITypeFinder`)
 `ITypeFinder` methods give the ability to scan the current `AppDomain` and return collections of types matching specific type criteria (derive from, decorated with attribute of type etc.)
-if you know the type, reolve `ITypeFinder` from `AppEngine` and use one of its method to query `AppDomain`'s types.
+if you know the type, resolve `ITypeFinder` from `AppEngine` and use one of its method to query `AppDomain`'s types.
 This capability adds flexibility to communicate in two-way manner with the fetched types.
 **Note**: using this method does not give you the ability to communicate with specific instance of the types returned by `ITypeFinder`.
 _Please refer to the source code for examples_
