@@ -61,13 +61,14 @@ public int DoSomethingWithRegisteredInterface()
 }
 ```
 ##Unknown types
-###Scan `AppDomain` for certain types (`ITypeFinder`)
+###`ITypeFinder` - Scan `AppDomain` for certain types
 `ITypeFinder` methods give the ability to scan the current `AppDomain` and return collections of types matching specific type criteria (derive from, decorated with attribute of type etc.)
 if you know the type, resolve `ITypeFinder` from `AppEngine` and use one of its method to query `AppDomain`'s types.
 This capability adds flexibility to communicate in two-way manner with the fetched types.
 **Note**: using this method does not give you the ability to communicate with specific instance of the types returned by `ITypeFinder`.
 _Please refer to the source code for examples_
 
-###Publish event to be consumed by event subscribers
-When you need to communicate 
-
+###`IEventPublisher` - Publish Event to be Consumed by Subscribers
+The `IEventPublisher` role s to communicate with specific instances of event subscribers and notify them the event has triggered.
+**Note**: This components was designed for fire-and-forget behavior and cannon only command the `IEventSubscribers` instances and not query them.
+_Please refer to the source code for examples_
