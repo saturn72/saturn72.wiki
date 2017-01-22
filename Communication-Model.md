@@ -1,5 +1,5 @@
-#Known types
-##Explicitly declare and consume instance
+##Known types
+###Explicitly declare and consume instance
 Once we know the type, we can explicitly consume it at our runtime. This method is not recomended though supported.
 ```csharp
 //This is the service to be consumed
@@ -16,7 +16,7 @@ public int DoSomething()
    return service.Do();
 }
 ```
-##Use `IIocResolver` (via `AppEngine`)
+###Use `IIocResolver` (via `AppEngine`)
 Using `IIocResolver` is the recommended way to fetch type instance as it gives the flexibility to get the types whenever they have changed over application lifecycle without modifying the caller code (constructor signature for instance) 
 This is the most simple way to fetch instance, once we know the type 
 There are 3 ways to fetch known types
@@ -60,6 +60,11 @@ public int DoSomethingWithRegisteredInterface()
    return service.Do();
 }
 
+###Scan `AppDomain` for certain types (`ITypeFinder`)
+`ITypeFinder` methods give the ability to scan the current `AppDomain` and return collections of types matching specific type criteria (derive from, decorated with attribute of type etc.)
+if you know the type, reolve `ITypeFinder` from `AppEngine` and use one of its method to query `AppDomain`'s types.
+
+_Please refer to the source code for examples_
+
 // Event publishing
-// Type finder
 
