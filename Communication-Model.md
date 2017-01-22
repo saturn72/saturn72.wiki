@@ -1,4 +1,6 @@
-##Known types
+The communication model is divided to communicating with known types and communicate qith unknown types
+
+##Communicating with Known Types
 ###Explicitly declare and consume instance
 Once we know the type, we can explicitly consume it at our runtime. This method is not recomended though supported.
 ```csharp
@@ -60,7 +62,7 @@ public int DoSomethingWithRegisteredInterface()
    return service.Do();
 }
 ```
-##Unknown types
+##Communicating with Unknown Types
 ###`ITypeFinder` - Scan `AppDomain` for certain types
 `ITypeFinder` methods give the ability to scan the current `AppDomain` and return collections of types matching specific type criteria (derive from, decorated with attribute of type etc.)
 if you know the type, resolve `ITypeFinder` from `AppEngine` and use one of its method to query `AppDomain`'s types.
