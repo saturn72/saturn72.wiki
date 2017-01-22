@@ -12,6 +12,6 @@ Welcome to the saturn72 wiki!
  - [[Saturn72 Based Application Flow| https://docs.google.com/presentation/d/1xxp88AkTshDSo1JfPJHvt1wsABSbMQEfvA77jmA5co8/pub?start=true&loop=true&delayms=600000]]
  - [[Developer Must Know's|Developer Must Knows]]
  - [[Configuration Model|Configuration Model]]
- - [[Extensibility Model|Extensibility Model]]
  - [[Communication Model|Communication Model]]
+ - [[Extensibility Model|Extensibility Model]]
  - [[How to Dynamically Search Objects|How to Dynamically Search Objects]]
