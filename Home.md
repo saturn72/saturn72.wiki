@@ -6,6 +6,10 @@ Welcome to the saturn72 wiki!
  - [[Create WebApi based full stacked application| Create Full Stack Calculator]]
 
 ***
+- Useful Component
+ - [[Upload Manager|Upload Manager]]
+
+***
 
 - Advanced topics
  - [[Saturn72 Based Application Architecture|https://docs.google.com/presentation/d/13uE5ljHJO0wd3TNvYxEUDey1relkO6-G1IlXwzNQIlE/pub?start=true&loop=true&delayms=600000]]
